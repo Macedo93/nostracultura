@@ -173,10 +173,6 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
   .sheet.aberto { transform: translateY(0); }
   .sheet h2 { font-family: var(--f-display); font-size: 1.5rem; margin: 0; line-height: 1.15; }
   .sheet .sheet-endereco { color: var(--tinta-suave); margin: .4rem 0 0; font-size: .98rem; }
-  .sheet .sheet-aviso {
-    margin: .6rem 0 0; font-size: .95rem; color: var(--tinta-suave);
-    background: var(--papel); border-radius: 8px; padding: .6rem .8rem;
-  }
   .sheet-acoes { display: grid; gap: .6rem; margin-top: 1rem; }
   .sheet-acao {
     display: flex; align-items: center; gap: .7rem; text-decoration: none;
@@ -273,7 +269,6 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-nome">
   <h2 id="sheet-nome"></h2>
   <p class="sheet-endereco" id="sheet-endereco"></p>
-  <p class="sheet-aviso" id="sheet-aviso" hidden></p>
   <div class="sheet-acoes">
     <a class="sheet-acao" id="sheet-instagram" href="#" target="_blank" rel="noopener">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
@@ -310,7 +305,7 @@ document.querySelectorAll('.flip-page').forEach(function (pageEl) {
     b.style.left = l.left + '%';
     b.style.width = l.width + '%';
     b.style.height = l.height + '%';
-    b.setAttribute('aria-label', l.nome_guia + ' — ver Instagram e localização');
+    b.setAttribute('aria-label', l.nome_guia + ((l.confianca === 'baixa' || !l.maps_url) ? ' — ver Instagram' : ' — ver Instagram e localização'));
     b.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
     b.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); abrirSheet(l); });
     pageEl.appendChild(b);
@@ -374,15 +369,11 @@ function abrirSheet(l) {
   ig.href = l.instagram_url;
   document.getElementById('sheet-instagram-texto').textContent = 'Instagram ' + l.instagram;
   const mapa = document.getElementById('sheet-mapa');
-  const aviso = document.getElementById('sheet-aviso');
   if (l.confianca === 'baixa' || !l.maps_url) {
     mapa.style.display = 'none';
-    aviso.hidden = false;
-    aviso.textContent = 'A localização no mapa ainda não foi confirmada para este lugar — chama no Instagram para pedir o endereço.';
   } else {
     mapa.style.display = '';
     mapa.href = l.maps_url;
-    aviso.hidden = true;
   }
   sheet.classList.add('aberto');
   backdrop.classList.add('aberto');
