@@ -34,7 +34,9 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta property="og:title" content="Guia do Festival Nostra Cultura · 7ª edição">
 <meta property="og:description" content="Programação, restaurantes e hospedagens da 7ª edição em Santa Teresa-ES. Folheie o guia e toque nos cards para abrir o Instagram e a localização.">
-<meta property="og:image" content="https://www.festivalnostracultura.com.br/assets/og-image.jpg">
+<meta property="og:image" content="https://www.festivalnostracultura.com.br/assets/guia/capa-og.jpg">
+<meta property="og:image:width" content="828">
+<meta property="og:image:height" content="1165">
 <meta property="og:url" content="https://www.festivalnostracultura.com.br/guia">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Festival Nostra Cultura">
@@ -42,7 +44,7 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Guia do Festival Nostra Cultura · 7ª edição">
 <meta name="twitter:description" content="Programação, restaurantes e hospedagens da 7ª edição em Santa Teresa-ES.">
-<meta name="twitter:image" content="https://www.festivalnostracultura.com.br/assets/og-image.jpg">
+<meta name="twitter:image" content="https://www.festivalnostracultura.com.br/assets/guia/capa-og.jpg">
 <meta name="theme-color" content="#0F3A22">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -257,6 +259,7 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
     <button class="controle" type="button" id="proxima">Próxima &rarr;</button>
     <button class="controle secundario" type="button" id="tela-cheia">Tela cheia</button>
     <a class="controle secundario" id="baixar-pdf" href="assets/guia/guia-festival-nostra-cultura.pdf" download="guia-festival-nostra-cultura.pdf">&darr; Baixar guia em PDF</a>
+    <button class="controle secundario" type="button" id="compartilhar">&nearr; Compartilhar</button>
   </div>
   <p class="dica">Dica: arraste a página com o dedo ou use as setas do teclado.</p>
   <noscript><p>Ative o JavaScript para folhear o guia.</p></noscript>
@@ -356,6 +359,28 @@ document.getElementById('tela-cheia').addEventListener('click', function () {
   const el = document.getElementById('livro-wrap');
   if (document.fullscreenElement) { document.exitFullscreen(); }
   else if (el.requestFullscreen) { el.requestFullscreen(); }
+});
+
+document.getElementById('compartilhar').addEventListener('click', async function () {
+  const btn = document.getElementById('compartilhar');
+  const dados = {
+    title: 'Guia do Festival Nostra Cultura · 7ª edição',
+    text: 'Guia oficial do Festival Nostra Cultura — programação, restaurantes e hospedagens em Santa Teresa-ES.',
+    url: 'https://www.festivalnostracultura.com.br/guia'
+  };
+  if (navigator.share) {
+    try { await navigator.share(dados); } catch (e) { /* o usuário cancelou */ }
+    return;
+  }
+  if (navigator.clipboard) {
+    try {
+      await navigator.clipboard.writeText(dados.url);
+      btn.textContent = 'Link copiado!';
+      setTimeout(function () { btn.innerHTML = '&nearr; Compartilhar'; }, 2000);
+      return;
+    } catch (e) { /* cai para o WhatsApp */ }
+  }
+  window.open('https://wa.me/?text=' + encodeURIComponent(dados.text + ' ' + dados.url), '_blank');
 });
 
 const sheet = document.getElementById('sheet');

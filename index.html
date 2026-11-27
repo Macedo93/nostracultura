@@ -135,6 +135,8 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
     transition: background .2s, transform .2s;
   }
   .botao:hover { background: var(--verde-noite); transform: translateY(-1px); }
+  .botao.secundario { background: transparent; color: var(--verde-noite); border: 1px solid var(--linha); }
+  .botao.secundario:hover { background: var(--papel); }
   .botao-seta { transition: transform .2s; }
   .botao:hover .botao-seta { transform: translateX(3px); }
 
@@ -618,6 +620,7 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
 
       <div class="hero-acoes entra entra-4">
         <a class="botao" href="#planeje">Planeje sua viagem <span class="botao-seta" aria-hidden="true">→</span></a>
+        <a class="botao secundario" href="/guia">Ver o guia do festival <span class="botao-seta" aria-hidden="true">→</span></a>
         <a class="link-sublinhado" href="https://www.instagram.com/nostraculturafestival/" target="_blank" rel="noopener">Siga @nostraculturafestival</a>
       </div>
     </div>
