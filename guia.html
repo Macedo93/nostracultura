@@ -114,7 +114,7 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
   }
   .atalho:hover { background: var(--amarelo-claro); }
 
-  .livro-wrap { margin: 1.6rem auto 0; width: min(94vw, 560px); }
+  .livro-wrap { margin: 1.6rem auto 0; width: min(94vw, 560px); overflow: hidden; }
   #book { width: 100%; aspect-ratio: 828 / 1165; margin: 0 auto; }
   .flip-page { position: relative; background: #fff; overflow: hidden; }
   .flip-page img {
@@ -260,6 +260,7 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
     <span class="pagina-atual" id="pagina-atual" aria-live="polite">Página 1 de 30</span>
     <button class="controle" type="button" id="proxima">Próxima &rarr;</button>
     <button class="controle secundario" type="button" id="tela-cheia">Tela cheia</button>
+    <a class="controle secundario" id="baixar-pdf" href="assets/guia/guia-festival-nostra-cultura.pdf" download="guia-festival-nostra-cultura.pdf">&darr; Baixar guia em PDF</a>
   </div>
   <p class="dica">Dica: arraste a página com o dedo ou use as setas do teclado.</p>
   <noscript><p>Ative o JavaScript para folhear o guia.</p></noscript>
