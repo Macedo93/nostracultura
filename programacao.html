@@ -125,6 +125,7 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
   .botao:hover { background: var(--verde-noite); transform: translateY(-1px); }
   .botao.secundario { background: transparent; color: var(--verde-noite); border: 1px solid var(--linha); }
   .botao.secundario:hover { background: var(--papel); }
+  button.botao { cursor: pointer; }
   .botao-seta { transition: transform .2s; }
   .botao:hover .botao-seta { transform: translateX(3px); }
 
@@ -568,6 +569,7 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
       </div>
       <div class="hero-acoes">
         <a class="botao secundario" href="/guia">Ver o guia completo <span class="botao-seta" aria-hidden="true">→</span></a>
+        <button class="botao secundario" type="button" id="compartilhar">↗ Compartilhar</button>
       </div>
     </div>
     <div class="horizonte" role="img" aria-label="Pintura do casario colonial de Santa Teresa, com a igreja e a mata atlântica ao fundo"></div>
@@ -663,5 +665,29 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
     </div>
   </div>
 </footer>
+
+<script>
+document.getElementById('compartilhar').addEventListener('click', async function () {
+  var btn = document.getElementById('compartilhar');
+  var dados = {
+    title: 'Programação · Festival Nostra Cultura 2026',
+    text: 'Programação do Festival Nostra Cultura — 11, 12 e 13 de dezembro em Santa Teresa-ES.',
+    url: 'https://www.festivalnostracultura.com.br/programacao'
+  };
+  if (navigator.share) {
+    try { await navigator.share(dados); } catch (e) { /* o usuário cancelou */ }
+    return;
+  }
+  if (navigator.clipboard) {
+    try {
+      await navigator.clipboard.writeText(dados.url);
+      btn.textContent = 'Link copiado!';
+      setTimeout(function () { btn.innerHTML = '&nearr; Compartilhar'; }, 2000);
+      return;
+    } catch (e) { /* cai para o WhatsApp */ }
+  }
+  window.open('https://wa.me/?text=' + encodeURIComponent(dados.text + ' ' + dados.url), '_blank');
+});
+</script>
 </body>
 </html>

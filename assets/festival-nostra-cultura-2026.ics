@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Festival Nostra Cultura//Agenda//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:festival-nostra-cultura-2026@festivalnostracultura.com.br
+DTSTAMP:20261130T120000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261214
+SUMMARY:Festival Nostra Cultura — 7ª edição
+DESCRIPTION:11\, 12 e 13 de dezembro de 2026 em Santa Teresa-ES. Programação em https://www.festivalnostracultura.com.br/programacao
+LOCATION:Santa Teresa\, Espírito Santo
+URL:https://www.festivalnostracultura.com.br/
+END:VEVENT
+END:VCALENDAR
