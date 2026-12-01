@@ -117,6 +117,14 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
   .atalho:hover { background: var(--amarelo-claro); }
 
   .livro-wrap { margin: 1.6rem auto 0; width: min(94vw, 560px); overflow: hidden; }
+  /* Tela cheia: o livro cresce até o limite da tela, centralizado,
+     sobre o verde do festival — sem as barras pretas do navegador. */
+  .livro-wrap:fullscreen, .livro-wrap:-webkit-full-screen {
+    width: 100vw; height: 100dvh; max-width: none; margin: 0;
+    background: var(--verde-fundo);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .livro-wrap:fullscreen #book, .livro-wrap:-webkit-full-screen #book { flex: none; }
   #book { width: 100%; aspect-ratio: 828 / 1165; margin: 0 auto; }
   .flip-page { position: relative; background: #fff; overflow: hidden; }
   .flip-page img {
@@ -253,6 +261,23 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
     <div class="flip-page" data-page="31"><img src="assets/guia/pg-31.webp" alt="Guia do Festival Nostra Cultura, página 31 de 32" loading="lazy" draggable="false"></div>
     <div class="flip-page" data-page="32"><img src="assets/guia/pg-32.webp" alt="Guia do Festival Nostra Cultura, página 32 de 32" loading="lazy" draggable="false"></div>
     </div>
+
+    <div class="sheet-backdrop" id="sheet-backdrop"></div>
+    <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-nome">
+      <h2 id="sheet-nome"></h2>
+      <p class="sheet-endereco" id="sheet-endereco"></p>
+      <div class="sheet-acoes">
+        <a class="sheet-acao" id="sheet-instagram" href="#" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+          <span id="sheet-instagram-texto">Instagram</span>
+        </a>
+        <a class="sheet-acao mapa" id="sheet-mapa" href="#" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Ver localização</span>
+        </a>
+      </div>
+      <button class="sheet-fechar" type="button" id="sheet-fechar">Fechar</button>
+    </section>
   </div>
 
   <div class="controles">
@@ -269,23 +294,6 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
 <footer>
   <p>Guia oficial · Festival Nostra Cultura · Santa Teresa-ES · <a href="/">festivalnostracultura.com.br</a></p>
 </footer>
-
-<div class="sheet-backdrop" id="sheet-backdrop"></div>
-<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-nome">
-  <h2 id="sheet-nome"></h2>
-  <p class="sheet-endereco" id="sheet-endereco"></p>
-  <div class="sheet-acoes">
-    <a class="sheet-acao" id="sheet-instagram" href="#" target="_blank" rel="noopener">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
-      <span id="sheet-instagram-texto">Instagram</span>
-    </a>
-    <a class="sheet-acao mapa" id="sheet-mapa" href="#" target="_blank" rel="noopener">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      <span>Ver localização</span>
-    </a>
-  </div>
-  <button class="sheet-fechar" type="button" id="sheet-fechar">Fechar</button>
-</section>
 
 <script src="assets/guia/js/page-flip.browser.js"></script>
 <script>
@@ -357,10 +365,48 @@ document.querySelectorAll('[data-ir]').forEach(function (btn) {
     document.getElementById('livro-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 });
-document.getElementById('tela-cheia').addEventListener('click', function () {
-  const el = document.getElementById('livro-wrap');
+/* O livro acompanha o tamanho da tela: em tela cheia ele cresce até o
+   maior retângulo da proporção da página (828x1165) que cabe na tela,
+   centralizado; fora dela, volta ao tamanho normal da página. */
+const PROPORCAO_PAGINA = 828 / 1165;
+const LIMITE_LARGURA = 560;
+const LIMITE_ALTURA = 788;
+const livroWrap = document.getElementById('livro-wrap');
+const telaCheiaBtn = document.getElementById('tela-cheia');
+function ajustarLivro() {
+  if (document.fullscreenElement) {
+    let w = livroWrap.clientWidth;
+    let h = w / PROPORCAO_PAGINA;
+    if (h > livroWrap.clientHeight) { h = livroWrap.clientHeight; w = h * PROPORCAO_PAGINA; }
+    if (w > LIMITE_LARGURA) { w = LIMITE_LARGURA; h = w / PROPORCAO_PAGINA; }
+    if (h > LIMITE_ALTURA) { h = LIMITE_ALTURA; w = h * PROPORCAO_PAGINA; }
+    bookEl.style.width = Math.round(w) + 'px';
+    bookEl.style.height = Math.round(h) + 'px';
+  } else {
+    bookEl.style.width = '';
+    bookEl.style.height = '';
+  }
+  pageFlip.update();
+}
+function atualizarBotaoTelaCheia() {
+  telaCheiaBtn.textContent = document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia';
+}
+telaCheiaBtn.addEventListener('click', function () {
   if (document.fullscreenElement) { document.exitFullscreen(); }
-  else if (el.requestFullscreen) { el.requestFullscreen(); }
+  else if (livroWrap.requestFullscreen) { livroWrap.requestFullscreen(); }
+  else { livroWrap.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+});
+document.addEventListener('fullscreenchange', function () {
+  ajustarLivro();
+  atualizarBotaoTelaCheia();
+});
+let redimensionarTimer = null;
+window.addEventListener('resize', function () {
+  clearTimeout(redimensionarTimer);
+  redimensionarTimer = setTimeout(ajustarLivro, 120);
+});
+window.addEventListener('orientationchange', function () {
+  setTimeout(ajustarLivro, 250);
 });
 
 document.getElementById('compartilhar').addEventListener('click', async function () {
