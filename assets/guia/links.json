@@ -43,8 +43,8 @@
  },
  {
   "page": 19,
-  "nome": "Cachaça da Mata",
-  "nome_guia": "Cachaça da Mata",
+  "nome": "Restaurante da Mata",
+  "nome_guia": "Restaurante da Mata",
   "instagram": "@restaurante_damata",
   "instagram_url": "https://www.instagram.com/restaurante_damata",
   "maps_url": "https://www.google.com/maps/search/?api=1&query=-19.933285%2C-40.657539",
@@ -379,8 +379,8 @@
  },
  {
   "page": 28,
-  "nome": "Világio Zamprogno / Villaggio Zamprogno",
-  "nome_guia": "Vilagio Zamprogno",
+  "nome": "Villaggio Zamprogno",
+  "nome_guia": "Villaggio Zamprogno",
   "instagram": "@villaggiozamprogno",
   "instagram_url": "https://www.instagram.com/villaggiozamprogno",
   "maps_url": "https://www.google.com/maps/search/?api=1&query=Villaggio+Zamprogno%2C+Circuito+Caravaggio%2C+Santa+Teresa%2C+ES",
@@ -400,10 +400,10 @@
   "maps_url": "https://www.google.com/maps/search/?api=1&query=Black%20House%20Caravaggio&query_place_id=1007745307849767",
   "endereco": "Unnamed Road (Estrada do Perdão), Circuito Caravaggio, Santa Teresa-ES, 29650-000",
   "confianca": "alta",
-  "top": 12.2,
+  "top": 12.1,
   "left": 3.5,
   "width": 93.0,
-  "height": 24.6
+  "height": 24.7
  },
  {
   "page": 29,
@@ -470,10 +470,10 @@
   "maps_url": "https://www.google.com/maps/search/?api=1&query=Santa%20Teresa%20House%20Santa%20Teresa%20ES",
   "endereco": null,
   "confianca": "baixa",
-  "top": 67.8,
+  "top": 67.7,
   "left": 3.5,
   "width": 93.0,
-  "height": 24.9
+  "height": 25.0
  },
  {
   "page": 31,
