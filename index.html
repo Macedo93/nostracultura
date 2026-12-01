@@ -51,6 +51,7 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
 <meta name="theme-color" content="#0F3A22">
 <link rel="preload" as="image" href="assets/logo-nostra-cultura.webp" fetchpriority="high">
 <link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&family=Cinzel:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -523,6 +524,19 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
     html { scroll-behavior: auto; }
     .folha, .porta::after, .porta-vao { transition: none; }
   }
+
+  .tempo { margin-top: clamp(3rem, 6vw, 4.5rem); padding: clamp(1.8rem, 4vw, 2.8rem); background: var(--papel); border-radius: 4px; }
+  .tempo h3 { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.6rem, 2.8vw, 2.2rem); line-height: 1.1; margin: .5rem 0 1.4rem; }
+  .tempo-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .tempo-dia { border-top: 2px solid var(--tinta); padding-top: 1rem; }
+  .tempo-data { font-family: var(--f-display); font-weight: 600; font-size: 1.3rem; margin: 0; }
+  .tempo-condicao { margin: .3rem 0; color: var(--tinta-suave); }
+  .tempo-temp { font-size: 1.4rem; margin: .2rem 0; }
+  .tempo-temp b { color: var(--verde); }
+  .tempo-chuva { margin: 0; color: var(--tinta-suave); font-size: .95rem; }
+  .tempo-carregando { color: var(--tinta-suave); margin: 0; }
+  .tempo-fonte { font-size: .85rem; color: var(--tinta-suave); margin: 1.2rem 0 0; }
+  @media (max-width: 680px) { .tempo-grade { grid-template-columns: 1fr; } }
 </style>
 <script type="application/ld+json">
 {
@@ -592,6 +606,7 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
       <a href="#planeje">Planeje a viagem</a>
       <a href="#participe">Seja parceiro</a>
       <a href="/guia">Guia</a>
+      <a href="/mapa">Mapa</a>
     </nav>
     <a class="botao topo-cta" href="#planeje">Quero ir</a>
   </div>
@@ -805,6 +820,15 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
         </div>
       </div>
 
+      <div class="tempo" id="tempo" aria-live="polite">
+        <p class="rotulo">Tempo no festival</p>
+        <h3>Como vai estar o tempo</h3>
+        <div class="tempo-grade" id="tempo-grade">
+          <p class="tempo-carregando">Carregando a previsão…</p>
+        </div>
+        <p class="tempo-fonte">Previsão atualizada para Santa Teresa — <a class="link-sublinhado" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
+      </div>
+
       <div class="hero-acoes planeje-acoes">
         <a class="botao secundario" href="/assets/festival-nostra-cultura-2026.ics" download>Adicionar à agenda <span class="botao-seta" aria-hidden="true">↓</span></a>
       </div>
@@ -815,6 +839,7 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
           <h3>Cerca de 80 km de Vitória</h3>
           <p>Uma subida de serra de mais ou menos uma hora e meia de carro a partir da capital.</p>
           <p><a class="link-sublinhado" href="https://www.google.com/maps/dir/?api=1&destination=Pra%C3%A7a+Primo+Sancio,+Santa+Teresa,+ES" target="_blank" rel="noopener">Ver o trajeto no mapa →</a></p>
+          <p><a class="link-sublinhado" href="/mapa">Ver o mapa do festival →</a></p>
         </div>
         <div class="dica">
           <p class="rotulo">Ficar</p>
@@ -942,6 +967,37 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
       });
     });
   })();
+</script>
+<script>
+// Previsão do tempo para 11, 12 e 13/12/2026 (Open-Meteo, gratuita, sem chave)
+(function () {
+  var el = document.getElementById('tempo-grade');
+  if (!el) return;
+  var NOMES = {0:'Céu limpo',1:'Quase limpo',2:'Parcialmente nublado',3:'Nublado',45:'Nevoeiro',48:'Nevoeiro',51:'Garoa fraca',53:'Garoa',55:'Garoa forte',56:'Garoa congelante',57:'Garoa congelante',61:'Chuva fraca',63:'Chuva',65:'Chuva forte',66:'Chuva congelante',67:'Chuva congelante',71:'Neve fraca',73:'Neve',75:'Neve forte',77:'Granizo',80:'Pancadas fracas',81:'Pancadas de chuva',82:'Pancadas fortes',85:'Pancadas de neve',86:'Pancadas de neve',95:'Tempestade',96:'Tempestade com granizo',99:'Tempestade com granizo'};
+  var DIAS = ['Sex 11', 'Sáb 12', 'Dom 13'];
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=-19.9347&longitude=-40.5936&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weathercode&timezone=America%2FSao_Paulo&start_date=2026-12-11&end_date=2026-12-13')
+    .then(function (r) { if (!r.ok) throw new Error('falha'); return r.json(); })
+    .then(function (d) {
+      var html = '';
+      for (var i = 0; i < 3; i++) {
+        html += '<div class="tempo-dia"><p class="tempo-data">' + DIAS[i] + '</p>' +
+          '<p class="tempo-condicao">' + (NOMES[d.daily.weathercode[i]] || '—') + '</p>' +
+          '<p class="tempo-temp"><b>' + Math.round(d.daily.temperature_2m_max[i]) + '°</b> / ' + Math.round(d.daily.temperature_2m_min[i]) + '°</p>' +
+          '<p class="tempo-chuva">Chance de chuva: ' + d.daily.precipitation_probability_max[i] + '%</p></div>';
+      }
+      el.innerHTML = html;
+    })
+    .catch(function () {
+      el.innerHTML = '<p class="tempo-carregando">Previsão indisponível no momento — confirme no Instagram oficial no dia da visita.</p>';
+    });
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js');
+  });
+}
 </script>
 </body>
 </html>

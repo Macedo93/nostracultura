@@ -39,6 +39,7 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
 <meta property="og:site_name" content="Festival Nostra Cultura">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0F3A22">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&family=Cinzel:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -535,6 +536,7 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
       <a href="/#planeje">Planeje a viagem</a>
       <a href="/#participe">Seja parceiro</a>
       <a href="/guia">Guia</a>
+      <a href="/mapa">Mapa</a>
     </nav>
     <a class="botao topo-cta" href="/#planeje">Quero ir</a>
   </div>
@@ -600,5 +602,12 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
     </div>
   </div>
 </footer>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js');
+  });
+}
+</script>
 </body>
 </html>
