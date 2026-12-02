@@ -3,7 +3,7 @@
    festival), e o que já foi visitado fica em cache para abrir offline.
    Imagens do guia e mapas usam cache-primeiro. Mude VERSAO a cada
    alteração deste arquivo para invalidar o cache antigo. */
-const VERSAO = 'nostra-cultura-v1';
+const VERSAO = 'nostra-cultura-v2';
 const ESTATICOS = [
   '/manifest.webmanifest',
   '/assets/icon-192.png',
@@ -38,8 +38,23 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== self.location.origin && !ehTile(url)) return;
   try {
-    if (ehGuia(url) || ehTile(url) || ehLeaflet(url)) {
-      // cache-primeiro: o guia e o mapa abrem offline depois da 1ª visita
+    if (ehGuia(url)) {
+      // guia muda a cada troca de PDF: serve o cache na hora e atualiza
+      // em segundo plano, para a próxima visita já vir a versão nova
+      e.respondWith(
+        caches.match(e.request).then(function (resposta) {
+          var rede = fetch(e.request).then(function (r) {
+            var copia = r.clone();
+            caches.open(VERSAO).then(function (cache) { cache.put(e.request, copia); });
+            return r;
+          }).catch(function () { return resposta; });
+          return resposta || rede;
+        })
+      );
+      return;
+    }
+    if (ehTile(url) || ehLeaflet(url)) {
+      // cache-primeiro: o mapa abre offline depois da 1ª visita
       e.respondWith(
         caches.match(e.request).then(function (resposta) {
           if (resposta) return resposta;
