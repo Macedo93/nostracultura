@@ -231,6 +231,9 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
     .hero-cidade { font-size: .68rem; letter-spacing: .12em; }
     .datas-mes .rotulo { font-size: .8rem; letter-spacing: .12em; }
     .horizonte { margin-top: 2.5rem; }
+    /* botões do hero empilhados com a mesma largura no celular */
+    .hero-acoes { flex-direction: column; gap: .7rem; }
+    .hero-acoes .botao { width: min(21rem, 100%); justify-content: center; }
   }
 
   /* entrada da página */
