@@ -221,6 +221,14 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
     margin-top: clamp(1.2rem, 3vh, 2rem);
   }
 
+  /* "Hoje no festival": faixa que só aparece nos dias 11, 12 e 13/12 */
+  .hoje { background: var(--verde-noite); color: var(--creme); padding: 1rem; text-align: center; }
+  .hoje-conteudo { max-width: 1180px; margin: 0 auto; }
+  .hoje .rotulo { color: var(--amarelo-claro); margin: 0; }
+  .hoje-texto { margin: .35rem 0 0; font-size: 1.05rem; line-height: 1.5; }
+  .hoje-texto b { color: var(--amarelo-claro); }
+  .hoje-link { display: inline-block; margin-top: .5rem; color: var(--creme); font-weight: 600; }
+
   .horizonte {
     flex: none;
     height: clamp(120px, min(19vw, 28vh), 280px);
@@ -640,11 +648,21 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
         <a class="botao" href="#planeje">Planeje sua viagem <span class="botao-seta" aria-hidden="true">→</span></a>
         <a class="botao secundario" href="/programacao">Ver programação <span class="botao-seta" aria-hidden="true">→</span></a>
         <a class="botao secundario" href="/guia">Ver o guia do festival <span class="botao-seta" aria-hidden="true">→</span></a>
+        <a class="botao secundario" href="https://wa.me/?text=Festival%20Nostra%20Cultura%20%E2%80%94%207%C2%AA%20edi%C3%A7%C3%A3o%2C%2011%20a%2013%20de%20dezembro%2C%20Santa%20Teresa-ES%3A%20https%3A//www.festivalnostracultura.com.br" target="_blank" rel="noopener">Enviar no WhatsApp <span class="botao-seta" aria-hidden="true">→</span></a>
         <a class="link-sublinhado" href="https://www.instagram.com/nostraculturafestival/" target="_blank" rel="noopener">Siga @nostraculturafestival</a>
       </div>
     </div>
     <div class="horizonte" role="img" aria-label="Pintura do casario colonial de Santa Teresa, com a igreja e a mata atlântica ao fundo"></div>
   </section>
+
+  <!-- Hoje no festival: só aparece nos dias 11, 12 e 13/12 (preenchido pelo JS) -->
+  <div class="hoje" id="hoje" hidden>
+    <div class="container hoje-conteudo">
+      <p class="rotulo">Hoje no festival</p>
+      <p class="hoje-texto" id="hoje-texto"></p>
+      <a class="hoje-link" href="/programacao">Ver a programação →</a>
+    </div>
+  </div>
 
   <!-- O festival -->
   <section class="secao historia" id="festival" aria-labelledby="festival-titulo">
@@ -924,6 +942,50 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
     if (agora >= inicio) { el.innerHTML = "<b>Acontecendo agora</b>"; return; }
     var dias = Math.ceil((inicio - agora) / 86400000);
     el.innerHTML = dias === 1 ? "Falta <b>1</b> dia" : "Faltam <b>" + dias + "</b> dias";
+  })();
+
+  // "Hoje no festival": nos dias 11, 12 e 13/12 mostra o evento do momento
+  // (horário de Brasília, mesma regra da página de programação).
+  (function () {
+    var faixa = document.getElementById("hoje");
+    var texto = document.getElementById("hoje-texto");
+    if (!faixa || !texto) return;
+    var AGENDA = {
+      "2026-12-11": [["19:00", "Banda (Circolo Trentino di Santa Teresa)", "Espaço Sicoob"], ["20:00", "Abertura", "Rock na Praça"], ["20:30", "Show com Idalina", "Rock na Praça"]],
+      "2026-12-12": [["09:00", "Carreata Orvel", "Espaço Fiat Orvel"], ["10:00", "Visitação das Garotas Ítalo-Teresenses e da Realeza", "Espaço Fiat Orvel"], ["10:00", "A Fantástica Fábrica de Biscoitos — 1ª Turma", "Espaço Claids"], ["10:00", "Aula Show com o chef Amauri Patriota", "Casa Azzurra"], ["12:00", "Mini Tombo da Papa", "Espaço Sicoob"], ["13:00", "Vinil Clube", "Espaço Sicred"], ["14:00", "Pisa da Uva", "Espaço Sicoob"], ["14:00", "A Fantástica Fábrica de Biscoitos — 2ª Turma", "Espaço Claids"], ["14:30", "Palestra sobre Imigração Italiana", "Casa Azzurra"], ["15:00", "Ubando", "Rock na Praça"], ["17:30", "Aula Show Universo Sensorial dos Cafés Especiais", "Casa Azzurra"], ["18:00", "Coral", "Espaço Sicoob"], ["18:30", "Brasitália", "Rock na Praça"], ["19:30", "Cappitella", "Espaço Sicoob"], ["20:30", "Cultura Racional", "Rock na Praça"]],
+      "2026-12-13": [["11:00", "Cantoria Italiana", "Espaço Sicoob"], ["12:30", "Gruppo Folk I Ballerini", "Espaço Sicoob"], ["13:00", "Trio Jazz", "Rock na Praça"], ["13:30", "Vinil Clube", "Espaço Sicred"], ["15:00", "La Zuppa", "Rock na Praça"]]
+    };
+    var DIAS = {"2026-12-11": "sexta, 11/12", "2026-12-12": "sábado, 12/12", "2026-12-13": "domingo, 13/12"};
+    function min(h) { var q = h.split(":"); return Number(q[0]) * 60 + Number(q[1]); }
+    function hora(h) { var q = h.split(":"); return Number(q[0]) + "h" + (q[1] === "00" ? "" : q[1]); }
+    function avaliar() {
+      var partes = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+      var p = {};
+      partes.forEach(function (x) { p[x.type] = x.value; });
+      var chave = p.year + "-" + p.month + "-" + p.day;
+      var eventos = AGENDA[chave];
+      if (!eventos) { faixa.hidden = true; return; }
+      var agoraMin = Number(p.hour) * 60 + Number(p.minute);
+      var atual = null, proximo = null;
+      for (var i = 0; i < eventos.length; i++) {
+        var ini = min(eventos[i][0]);
+        var fimEv = ini + 120;
+        for (var j = i + 1; j < eventos.length; j++) { if (min(eventos[j][0]) > ini) { fimEv = min(eventos[j][0]); break; } }
+        if (!atual && agoraMin >= ini && agoraMin < fimEv) { atual = eventos[i]; }
+        if (!proximo && ini > agoraMin) { proximo = eventos[i]; }
+      }
+      if (atual) {
+        texto.innerHTML = "Hoje, " + DIAS[chave] + " — agora: <b>" + atual[1] + "</b> · " + atual[2] + (proximo ? " — a seguir: <b>" + proximo[1] + "</b>, às " + hora(proximo[0]) : "");
+      } else if (proximo) {
+        texto.innerHTML = "Hoje, " + DIAS[chave] + " — começa às <b>" + hora(proximo[0]) + "</b>: " + proximo[1] + " · " + proximo[2];
+      } else {
+        texto.textContent = "Hoje, " + DIAS[chave] + " — a programação de hoje terminou.";
+      }
+      faixa.hidden = false;
+    }
+    avaliar();
+    // reavalia a cada minuto, como o "Acontecendo agora" da programação
+    setInterval(avaliar, 60000);
   })();
 
   // Cabeçalho ganha linha ao rolar
