@@ -141,20 +141,6 @@
  },
  {
   "page": 22,
-  "nome": "Gioconda",
-  "nome_guia": "Gioconda",
-  "instagram": "@gioconda.cantinaitaliana",
-  "instagram_url": "https://www.instagram.com/gioconda.cantinaitaliana",
-  "maps_url": "https://www.google.com/maps/search/?api=1&query=Gioconda%20Cantina%20Italiana%2C%20Rua%20Coronel%20Bonfim%20J%C3%BAnior%2C%2038%2C%20Santa%20Teresa%20-%20ES",
-  "endereco": "Rua Coronel Bonfim Júnior, 38, Centro (Rua do Lazer), Santa Teresa-ES",
-  "confianca": "media",
-  "top": 11.2,
-  "left": 3.5,
-  "width": 93.0,
-  "height": 25.0
- },
- {
-  "page": 22,
   "nome": "Giardino",
   "nome_guia": "Giardino",
   "instagram": "@giardinoristorant",
@@ -162,10 +148,24 @@
   "maps_url": "https://www.google.com/maps/search/?api=1&query=-19.934286%2C-40.601083",
   "endereco": "Av. Getúlio Vargas, 80, Centro, Santa Teresa-ES",
   "confianca": "alta",
-  "top": 40.5,
+  "top": 11.0,
   "left": 3.5,
   "width": 93.0,
-  "height": 25.1
+  "height": 25.2
+ },
+ {
+  "page": 22,
+  "nome": "Gioconda",
+  "nome_guia": "Gioconda",
+  "instagram": "@gioconda.cantinaitaliana",
+  "instagram_url": "https://www.instagram.com/gioconda.cantinaitaliana",
+  "maps_url": "https://www.google.com/maps/search/?api=1&query=Gioconda%20Cantina%20Italiana%2C%20Rua%20Coronel%20Bonfim%20J%C3%BAnior%2C%2038%2C%20Santa%20Teresa%20-%20ES",
+  "endereco": "Rua Coronel Bonfim Júnior, 38, Centro (Rua do Lazer), Santa Teresa-ES",
+  "confianca": "media",
+  "top": 40.8,
+  "left": 3.5,
+  "width": 93.0,
+  "height": 24.9
  },
  {
   "page": 22,
