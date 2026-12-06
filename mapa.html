@@ -511,6 +511,13 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
     font-size: .85rem; color: rgba(251, 248, 238, .55);
   }
   .rodape-base a { color: rgba(251, 248, 238, .8); }
+  .rodape-logos { margin-top: clamp(2.6rem, 6vw, 4rem); padding-top: clamp(1.8rem, 4vw, 2.6rem); border-top: 1px solid rgba(251, 248, 238, .14); }
+  .rodape-rotulo { font-family: var(--f-rotulo); font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: rgba(251, 248, 238, .55); margin: 0 0 1.1rem; }
+  .rodape-rotulo:not(:first-child) { margin-top: 2.4rem; }
+  .logo-patrocinio { display: block; margin-inline: auto; height: clamp(46px, 7vw, 66px); width: auto; }
+  .logos-realizacao { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.4rem 2.8rem; }
+  .logos-realizacao img { height: clamp(38px, 5.5vw, 54px); width: auto; }
+  .rodape-base { margin-top: clamp(2.4rem, 5vw, 3.2rem); }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -612,6 +619,16 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
     <p class="bordao">Isso é muito Nostra!</p>
     <p class="rodape-sub">11, 12 e 13 de dezembro de 2026 em Santa Teresa, Espírito Santo. Vem viver essa história com a gente.</p>
     <a class="botao" href="https://www.instagram.com/nostraculturafestival/" target="_blank" rel="noopener">Seguir no Instagram <span class="botao-seta" aria-hidden="true">→</span></a>
+    <div class="rodape-logos">
+      <p class="rodape-rotulo">Patrocínio</p>
+      <img class="logo-patrocinio" src="assets/patrocinio/fiat-orvel-creme.png" alt="Fiat e Orvel" loading="lazy">
+      <p class="rodape-rotulo">Realização</p>
+      <div class="logos-realizacao">
+        <img src="assets/patrocinio/rcout-creme.png" alt="RC Out Eventos" loading="lazy">
+        <img src="assets/patrocinio/licc-creme.png" alt="LICC" loading="lazy">
+        <img src="assets/patrocinio/governo-es-creme.png" alt="Governo do Estado do Espírito Santo — Secretaria da Cultura" loading="lazy">
+      </div>
+    </div>
     <div class="rodape-base">
       <span>Festival Nostra Cultura · 7ª edição · Santa Teresa-ES</span>
       <a href="#topo">Voltar ao topo</a>
