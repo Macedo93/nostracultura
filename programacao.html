@@ -515,8 +515,13 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
   .logo-patrocinio { display: block; margin-inline: auto; height: clamp(46px, 7vw, 66px); width: auto; }
   .logos-realizacao { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.4rem 2.8rem; }
   .logos-realizacao img { height: clamp(38px, 5.5vw, 54px); width: auto; }
-  .logos-apoio { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.4rem 2.8rem; }
-  .logos-apoio img { height: clamp(38px, 5.5vw, 54px); width: auto; }
+  .logos-apoio { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.4rem 2.2rem; }
+  .logos-apoio img { height: calc(clamp(34px, 4.9vw, 48px) * var(--escala, 1)); width: auto; }
+  .logos-apoio .logo-prefeitura { --escala: 1.45; }
+  .logos-apoio .logo-sebrae { --escala: 1.5; }
+  .logos-apoio .logo-sicoob { --escala: .92; }
+  .logos-apoio .logo-aderes { --escala: .78; }
+  .logos-apoio .logo-sicredi { --escala: .95; }
   .rodape-base { margin-top: clamp(2.4rem, 5vw, 3.2rem); }
 
   @media (prefers-reduced-motion: reduce) {
@@ -684,11 +689,11 @@ src="https://www.facebook.com/tr?id=2030532234331746&ev=PageView&noscript=1"
       <img class="logo-patrocinio" src="assets/patrocinio/fiat-orvel-creme.png" alt="Fiat e Orvel" loading="lazy">
       <p class="rodape-rotulo">Apoio</p>
       <div class="logos-apoio">
-        <img src="assets/patrocinio/prefeitura-creme.png" alt="Prefeitura Municipal de Santa Teresa" loading="lazy">
-        <img src="assets/patrocinio/sebrae-creme.png" alt="Sebrae" loading="lazy">
-        <img src="assets/patrocinio/sicoob-creme.png" alt="Sicoob" loading="lazy">
-        <img src="assets/patrocinio/aderes-creme.png" alt="Aderes" loading="lazy">
-        <img src="assets/patrocinio/sicredi-creme.png" alt="Sicredi" loading="lazy">
+        <img class="logo-prefeitura" src="assets/patrocinio/prefeitura-creme.png" alt="Prefeitura Municipal de Santa Teresa" loading="lazy">
+        <img class="logo-sebrae" src="assets/patrocinio/sebrae-creme.png" alt="Sebrae" loading="lazy">
+        <img class="logo-sicoob" src="assets/patrocinio/sicoob-creme.png" alt="Sicoob" loading="lazy">
+        <img class="logo-aderes" src="assets/patrocinio/aderes-creme.png" alt="Aderes" loading="lazy">
+        <img class="logo-sicredi" src="assets/patrocinio/sicredi-creme.png" alt="Sicredi" loading="lazy">
       </div>
       <p class="rodape-rotulo">Realização</p>
       <div class="logos-realizacao">
